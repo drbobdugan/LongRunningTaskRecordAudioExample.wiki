@@ -18,10 +18,10 @@ While application is in background and suspended (e.g. press the home button and
 
 If the app is put in the background while recording BEFORE the 10 second recording interval expires AND the recording interval is allowed to expire, then the delegate method `AVAudioRecorderDelegate -> audioRecorderDidFinishRecording:successfully:` will be called.  This method has a debugging statement which prints out the amount of background time the app is allowed while running in the background (Infinite) as verified by the following console output:
 
-   2015-11-06 10:01:28.651 LongRunningTaskRecordAudioExample[2023:531672] -[AppDelegate application:didFinishLaunchingWithOptions:]
-   2015-11-06 10:01:28.849 LongRunningTaskRecordAudioExample[2023:531672] -[AppDelegate applicationDidBecomeActive:]
-   2015-11-06 10:01:34.482 LongRunningTaskRecordAudioExample[2023:531672] -[AppDelegate applicationWillResignActive:]
-   2015-11-06 10:01:35.107 LongRunningTaskRecordAudioExample[2023:531672] -[AppDelegate applicationDidEnterBackground:]
-   2015-11-06 10:01:42.748 LongRunningTaskRecordAudioExample[2023:531672] -[ViewController audioRecorderDidFinishRecording:successfully:]
-   2015-11-06 10:01:42.755 LongRunningTaskRecordAudioExample[2023:531672] State: Background, BackgroundTimeRemaining: Infinite
+    2015-11-06 10:01:28.651 LongRunningTaskRecordAudioExample[2023:531672] -[AppDelegate application:didFinishLaunchingWithOptions:]
+    2015-11-06 10:01:28.849 LongRunningTaskRecordAudioExample[2023:531672] -[AppDelegate applicationDidBecomeActive:]
+    2015-11-06 10:01:34.482 LongRunningTaskRecordAudioExample[2023:531672] -[AppDelegate applicationWillResignActive:]
+    2015-11-06 10:01:35.107 LongRunningTaskRecordAudioExample[2023:531672] -[AppDelegate applicationDidEnterBackground:]
+    2015-11-06 10:01:42.748 LongRunningTaskRecordAudioExample[2023:531672] -[ViewController audioRecorderDidFinishRecording:successfully:]
+    2015-11-06 10:01:42.755 LongRunningTaskRecordAudioExample[2023:531672] State: Background, BackgroundTimeRemaining: Infinite
  
