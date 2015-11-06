@@ -4,19 +4,19 @@ A minimized project that demonstrates how create a long running iOS background t
 
 The project can be run from xcode (lots of good debugging feedback) or standalone. After downloading, building, and running the project you will see a simple UI:
 
-<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskAudioExample/Screenshot.png" height=500/>
+<img src="http://www.stonehill.edu/compsci/bdugan/LongRunningTaskRecordAudioExample/Screenshot.png" height=500/>
 
-- `Music Title`: the title of the audio file being played
-- `00:00`: the number of seconds played so far in the current audio file
-- `Play`: press to play/pause playing the audio file
+- `Record`: record audio
+- `Play`: play recorded audio
+- `Stop`: stop record/play
 
-Once the `Play` button is pressed the first audio file will be played.  The number of seconds played so far in the current audio file will be updated every 100ms.  Pressing the `Play` button again will pause playing of the audio file.  When the audio file is finished, the next audio file will be loaded and played.
+Once the `Record` button is pressed the user can record 10 seconds of audio.  During this interval the user can stop recording by pressing the `Stop` button.  Pressing the `Play` button replays the recorded audio.
 
-While application is in background and suspended (e.g. press the home button and swipe to another application) AND the recorder is active, iOS treats the application as a long-running background task with INFINITE time.  To uncover this behavior I modified the recorder so that it recorded for a 10 second interval after the record button is pressed:
+While application is in background and suspended (e.g. press the home button and swipe to another application) AND the recorder is active, iOS treats the application as a long-running background task with INFINITE time.  To uncover this behavior I modified the recorder so that it recorded for a 10 second interval:
 
     [recorder recordForDuration:10];
 
-If the app is put in the background while recording BEFORE the 10 second recording interval expires AND the recording interval is allowed to expire, then the delegate method `AVAudioRecorderDelegate -> audioRecorderDidFinishRecording:successfully:` will be called.  This method has a debugging statement which prints out the amount of background time the app is allowed while running in the background (Infinite) as verified by the following console output:
+If app is put in the background, app is recording, and app recording interval is allowed to expire while still in background then the delegate method `AVAudioRecorderDelegate -> audioRecorderDidFinishRecording:successfully:` will be called.  This method has a debugging statement which prints out the amount of background time remaining (Infinite).  See the following console output:
 
     2015-11-06 10:01:28.651 LongRunningTaskRecordAudioExample[2023:531672] -[AppDelegate application:didFinishLaunchingWithOptions:]
     2015-11-06 10:01:28.849 LongRunningTaskRecordAudioExample[2023:531672] -[AppDelegate applicationDidBecomeActive:]
